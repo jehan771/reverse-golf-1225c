@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'fs';
-const [name] = readdirSync('/input');
+
+const name = readdirSync('/input')[0];
 const lines = readFileSync('/input/' + name, 'utf8').split('\n');
 if (!lines.at(-1)) lines.pop();
-writeFileSync('/output/' + name.replace('.in', '.out'), lines.map((line) => [...line].reverse().join('') + '\n').join(''));
+writeFileSync('/output/' + name.replace('.in', '.out'), lines.map(line => [...line].reverse().join('') + '\n').join(''));
